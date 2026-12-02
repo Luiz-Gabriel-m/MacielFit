@@ -1,9 +1,24 @@
 {
-  "name": "maciel-fit",
-  "version": "1.0.0",
+  "name": "macielfit",
   "private": true,
-  "description": "Studio Maciel / Maciel Fit Academia Website",
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "build": "echo 'Static build ready'"
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "vite": "^8.4.0"
   }
 }

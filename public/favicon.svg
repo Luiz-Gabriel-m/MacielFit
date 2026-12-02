@@ -1,21 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFE082" />
-      <stop offset="50%" stop-color="#D4AF37" />
-      <stop offset="100%" stop-color="#996515" />
+    <linearGradient id="mf-gold" x1="8" y1="12" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde45c" />
+      <stop offset="55%" stop-color="#f2c41a" />
+      <stop offset="100%" stop-color="#c9930e" />
     </linearGradient>
-    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#D4AF37" flood-opacity="0.6"/>
-    </filter>
+    <linearGradient id="mf-aqua" x1="16" y1="12" x2="56" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48e5dc" />
+      <stop offset="100%" stop-color="#0fa8b8" />
+    </linearGradient>
   </defs>
-  <rect width="100" height="100" rx="24" fill="#074B54"/>
-  <g transform="translate(18, 22) scale(0.64)" filter="url(#goldGlow)">
-    <!-- Dumbbell Soundwave Bars -->
-    <rect x="0" y="24" width="12" height="40" rx="5" fill="url(#goldGrad)" />
-    <rect x="22" y="8" width="16" height="72" rx="6" fill="url(#goldGrad)" />
-    <rect x="47" y="30" width="10" height="28" rx="4" fill="url(#goldGrad)" />
-    <rect x="65" y="8" width="16" height="72" rx="6" fill="url(#goldGrad)" />
-    <rect x="90" y="24" width="12" height="40" rx="5" fill="url(#goldGrad)" />
-  </g>
+  <circle cx="32" cy="32" r="31" fill="#070e10" stroke="url(#mf-gold)" stroke-width="2" />
+  <path
+    d="M11 39V22h4.6l4 7.8L23.6 22h4.6v17h-3.8V28.4l-3.6 6.8h-2.4l-3.6-6.8V39H11z"
+    fill="url(#mf-gold)"
+  />
+  <path
+    d="M32 39V22h11.5v3.5h-7.4v3.4h6.4v3.3h-6.4V39H32z"
+    fill="url(#mf-aqua)"
+  />
+  <path
+    d="M46.5 19.5C54 24.2 55 36.2 46.8 43.2C39.6 49.4 27.6 49.5 20.5 44.8C28.8 47.4 39.2 45.7 45 40.3C50.7 35 51.3 25.4 46.5 19.5Z"
+    fill="url(#mf-gold)"
+  />
+  <path
+    d="M44.5 21.5C50.4 25.6 51.2 35.1 44.5 40.6C38.7 45.3 29.4 45.5 23.6 42.2C30.4 43.7 38.4 42.3 43 38C47.7 33.7 48.2 26.2 44.5 21.5Z"
+    fill="url(#mf-aqua)"
+  />
 </svg>

@@ -1,0 +1,582 @@
+.page {
+  position: relative;
+  overflow-x: clip;
+}
+
+.main-layer {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================
+   PRELOADER ORIGINAL DO GITHUB (STUDIO [HALTERE] MACIEL)
+   Solid Deep Teal (#076b77) + Pulsing Golden Dumbbell
+   ========================= */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: #076b77;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: transform 0.78s cubic-bezier(0.2, 0.9, 0.3, 1.05), opacity 0.6s ease;
+  will-change: transform, opacity;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+  user-select: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+#intro-screen.grabbing {
+  cursor: grabbing;
+}
+
+#intro-screen.tossed-away {
+  transform: translate3d(0, -108vh, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skip-intro-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: rgba(4, 37, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 1000;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.skip-intro-btn:hover {
+  background: rgba(212, 175, 55, 0.35);
+  border-color: #e5c158;
+}
+
+.intro-content-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  padding: 10px 20px;
+}
+
+.intro-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3.5vw, 42px);
+  flex-wrap: nowrap;
+}
+
+.intro-word-static {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(2.1rem, 6.6vw, 5rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #f7df96;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.intro-central-symbol-isolated {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.intro-dumbbell-ring {
+  position: absolute;
+  width: clamp(68px, 11.5vw, 108px);
+  height: clamp(68px, 11.5vw, 108px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 215, 0, 0.58);
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.35), inset 0 0 14px rgba(0, 229, 255, 0.25);
+  pointer-events: none;
+}
+
+.intro-dumbbell-icon {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 0.8vw, 8px);
+}
+
+.dumbbell-bar {
+  background: linear-gradient(135deg, #fff3c4 0%, #d4af37 50%, #946f1c 100%);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.dumbbell-bar.bar-1 {
+  width: clamp(8px, 1.4vw, 14px);
+  height: clamp(26px, 4.6vw, 44px);
+}
+
+.dumbbell-bar.bar-2 {
+  width: clamp(12px, 2vw, 20px);
+  height: clamp(48px, 8.2vw, 80px);
+}
+
+.dumbbell-bar.bar-center {
+  width: clamp(7px, 1.1vw, 11px);
+  height: clamp(20px, 3.4vw, 34px);
+}
+
+.pulsing-dumbbell-neon .intro-dumbbell-icon {
+  animation: neonDumbbellPulse 2.2s infinite ease-in-out;
+  will-change: transform, opacity;
+}
+
+@keyframes neonDumbbellPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.intro-location-static {
+  font-size: clamp(0.9rem, 2.1vw, 1.3rem);
+  color: #f4de96;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 14px 0 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.intro-interaction-box {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.pull-handle-btn {
+  background: linear-gradient(135deg, #fff3c4 0%, #d4af37 50%, #946f1c 100%);
+  color: #04252a;
+  font-weight: 900;
+  font-size: 0.95rem;
+  padding: 14px 36px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.08em;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 24px rgba(212, 175, 55, 0.5);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pull-handle-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), 0 0 32px rgba(212, 175, 55, 0.78);
+}
+
+.intro-scroll-hint {
+  color: #faecc0;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  opacity: 0.88;
+}
+
+/* =========================
+   BARRA DE PROGRESSO LUMINOSA (SEM RECALC GLOBAL)
+   ========================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  background: rgba(126, 242, 234, 0.1);
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #14b5b8 0%, #48ece2 48%, #fde056 100%);
+  will-change: transform;
+}
+
+/* =========================
+   HERO CLEAN COM VÍDEO (ZERO FILTER / ZERO SCROLL TRANSFORM = 60FPS!)
+   ========================= */
+.hero--clean {
+  min-height: 100svh;
+  padding-top: var(--nav-height);
+  padding-bottom: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__overlay--clean {
+  background:
+    linear-gradient(90deg, rgba(5, 13, 15, 0.86) 0%, rgba(5, 13, 15, 0.56) 55%, rgba(5, 13, 15, 0.34) 100%),
+    linear-gradient(180deg, rgba(5, 13, 15, 0.5) 0%, rgba(5, 13, 15, 0.15) 48%, #050d0f 100%);
+}
+
+.hero__content--clean {
+  gap: 0;
+}
+
+.hero--clean .hero__copy {
+  max-width: 640px;
+}
+
+.hero--clean .hero__subtitle {
+  margin-bottom: 2.25rem;
+  max-width: 500px;
+}
+
+.hero-sound-btn {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 3;
+  padding: 0.48rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 13, 15, 0.85);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-300);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-sound-btn:hover {
+  background: var(--gold-400);
+  color: var(--text-on-gold);
+}
+
+.hero__scroll-cue {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 26px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(253, 224, 86, 0.55);
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.hero__scroll-cue span {
+  width: 4px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--gold-300);
+  animation: scrollCue 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollCue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 0.3;
+  }
+}
+
+/* =========================
+   ABA INTERATIVA DE EXERCÍCIO 3D
+   ========================= */
+.exercise3d-fallback {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: rgba(8, 24, 27, 0.85);
+  color: var(--aqua-300);
+  font-weight: 700;
+}
+
+.exercise3d-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+}
+
+.exercise3d-tab {
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 29, 33, 0.9);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.exercise3d-tab:hover {
+  border-color: var(--border-aqua);
+  color: var(--text-primary);
+}
+
+.exercise3d-tab--active {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  color: var(--text-on-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.exercise3d-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(13, 39, 43, 0.94) 0%, rgba(5, 14, 16, 0.98) 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-card);
+}
+
+.exercise3d-stage {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #134147 0%, #071b1e 56%, #040d0f 100%);
+  border: 1px solid var(--border-subtle);
+  min-height: 390px;
+}
+
+.exercise3d-canvas {
+  width: 100%;
+  height: clamp(390px, 50vh, 470px);
+  cursor: grab;
+  touch-action: none;
+}
+
+.exercise3d-canvas:active {
+  cursor: grabbing;
+}
+
+.exercise3d-hint {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 13, 15, 0.88);
+  border: 1px solid var(--border-aqua);
+  color: var(--aqua-300);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.exercise3d-controls {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.exercise3d-ctrl {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 13, 15, 0.9);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.exercise3d-ctrl:hover,
+.exercise3d-ctrl--active {
+  border-color: var(--gold-400);
+  color: var(--gold-300);
+  background: rgba(16, 46, 51, 0.96);
+}
+
+.exercise3d-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.35rem;
+  padding: 0.5rem 0.5rem 0.75rem;
+}
+
+.exercise3d-badge {
+  align-self: flex-start;
+  padding: 0.34rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: rgba(44, 217, 208, 0.14);
+  border: 1px solid var(--border-aqua);
+  color: var(--aqua-300);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.exercise3d-info h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.exercise3d-block {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.exercise3d-block span {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.exercise3d-block strong {
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.exercise3d-block p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 900px) {
+  .exercise3d-shell {
+    grid-template-columns: 1.45fr 0.85fr;
+    padding: 1.5rem;
+    gap: 2rem;
+  }
+}
+
+/* =========================
+   ABAS CLEAN DO NOSSO ESPAÇO
+   ========================= */
+.spaces-tabs--clean {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.spaces-tabs--clean .spaces-tab {
+  flex: 0 1 auto;
+  padding: 0.75rem 1.45rem;
+  border-radius: var(--radius-pill);
+  align-items: center;
+}
+
+.spaces-tabs--clean .spaces-tab__title {
+  font-size: 1.1rem;
+}
+
+/* =========================
+   CARDS INTERATIVOS 3D LEVES
+   ========================= */
+.tilt-3d {
+  position: relative;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--transition-fast);
+}
+
+.tilt-3d[data-tilting='true'] {
+  transition: transform 60ms linear, border-color var(--transition-fast);
+}
+
+/* =========================
+   REVELAÇÕES LEVES NA ROLAGEM (ZERO THRASHING)
+   ========================= */
+.reveal-3d {
+  height: 100%;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 520ms ease var(--reveal-delay, 0ms),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-3d--visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-3d > .plan-card {
+  height: 100%;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulsing-dumbbell-neon .intro-dumbbell-icon,
+  .hero__scroll-cue span {
+    animation: none;
+  }
+  .reveal-3d {
+    opacity: 1;
+    transform: none;
+  }
+  .tilt-3d {
+    transform: none;
+  }
+}
