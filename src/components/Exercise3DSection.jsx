@@ -140,15 +140,17 @@ export default function Exercise3DSection() {
     const container = mountRef.current;
     if (!container) return undefined;
 
-    const width = container.clientWidth || 640;
-    const height = container.clientHeight || 440;
+    const width = container.clientWidth || 360;
+    const height = container.clientHeight || 340;
+    let isCompactScreen = width < 540;
 
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 35);
+    const camera = new THREE.PerspectiveCamera(isCompactScreen ? 42 : 38, width / height, 0.1, 35);
     camera.position.set(2.3, 1.6, 3.1);
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const maxDpr = isCompactScreen ? 1.25 : 1.5;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     const renderer = new THREE.WebGLRenderer({
       antialias: dpr <= 1.25,
       alpha: true,
@@ -349,7 +351,7 @@ export default function Exercise3DSection() {
     leftArm.hand.add(leftDumbbell);
     rightArm.hand.add(rightDumbbell);
 
-    // Controle de órbita 360° (mouse & touch)
+    // Controle de órbita 360° (mouse & touch sem travar scroll vertical no celular)
     let isDragging = false;
     let lastX = 0;
     let lastY = 0;
@@ -357,13 +359,15 @@ export default function Exercise3DSection() {
     let targetPolar = 1.18;
     let azimuth = 0.65;
     let polar = 1.18;
-    const orbitRadius = 3.75;
+    let orbitRadius = isCompactScreen ? 4.45 : 3.75;
 
     const onPointerDown = (e) => {
       isDragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
-      renderer.domElement.setPointerCapture(e.pointerId);
+      if (e.pointerType === 'mouse') {
+        renderer.domElement.setPointerCapture(e.pointerId);
+      }
     };
 
     const onPointerMove = (e) => {
@@ -372,8 +376,10 @@ export default function Exercise3DSection() {
       const dy = e.clientY - lastY;
       lastX = e.clientX;
       lastY = e.clientY;
-      targetAzimuth -= dx * 0.008;
-      targetPolar = Math.max(0.65, Math.min(1.48, targetPolar - dy * 0.006));
+      targetAzimuth -= dx * 0.0085;
+      if (e.pointerType === 'mouse') {
+        targetPolar = Math.max(0.65, Math.min(1.48, targetPolar - dy * 0.006));
+      }
     };
 
     const onPointerUp = () => {
@@ -387,10 +393,14 @@ export default function Exercise3DSection() {
 
     const onResize = () => {
       if (!container) return;
-      const w = container.clientWidth || 640;
-      const h = container.clientHeight || 440;
+      const w = container.clientWidth || 360;
+      const h = container.clientHeight || 340;
+      isCompactScreen = w < 540;
+      orbitRadius = isCompactScreen ? 4.45 : 3.75;
+      camera.fov = isCompactScreen ? 42 : 38;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompactScreen ? 1.25 : 1.5));
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize);

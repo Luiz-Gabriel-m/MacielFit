@@ -21,6 +21,9 @@ export default function Tilt3DCard({
   }, []);
 
   const handleMouseMove = (event) => {
+    if (event.pointerType === 'touch' || window.matchMedia('(hover: none)').matches) {
+      return;
+    }
     const el = cardRef.current;
     if (!el) return;
 

@@ -1463,3 +1463,120 @@
     grid-template-columns: 1.3fr 0.7fr 1fr;
   }
 }
+
+/* =========================
+   AJUSTES FINOS MOBILE (<= 640px)
+   ========================= */
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .container {
+    width: min(100% - 1.75rem, var(--container-max));
+  }
+
+  .section {
+    padding-block: 3.4rem;
+  }
+
+  .section-header {
+    margin-bottom: 1.85rem;
+  }
+
+  .brand-logo--sm .brand-logo__svg {
+    width: 126px;
+  }
+
+  .navbar__mobile {
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+  }
+
+  .hero__title {
+    font-size: clamp(2.35rem, 10.5vw, 3.1rem);
+  }
+
+  .space-showcase {
+    padding: 0.95rem;
+    gap: 1.25rem;
+    border-radius: var(--radius-md);
+  }
+
+  .space-showcase__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .space-showcase__content {
+    padding: 0.25rem;
+  }
+
+  .space-showcase__content .btn {
+    width: 100%;
+  }
+
+  .runners-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .runners-actions .btn {
+    width: 100%;
+  }
+
+  .runners-award-chip {
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    padding: 0.65rem 0.8rem;
+    gap: 0.65rem;
+  }
+
+  .runners-award-chip__icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .runners-award-chip strong {
+    font-size: 1rem;
+  }
+
+  .runners-award-chip span {
+    font-size: 0.74rem;
+  }
+
+  .plan-card {
+    padding: 1.45rem;
+    border-radius: var(--radius-md);
+  }
+
+  .plan-card__amount {
+    font-size: 2.75rem;
+  }
+
+  .contact-card {
+    padding: 1.35rem;
+    border-radius: var(--radius-md);
+  }
+
+  /* Evita zoom automático no iOS Safari ao tocar em campos de formulário */
+  .field input,
+  .field select {
+    font-size: 16px;
+    min-height: 46px;
+  }
+
+  .hours-box li {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .footer {
+    padding-top: 3rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .footer__cta .btn {
+    width: 100%;
+  }
+}

@@ -73,7 +73,21 @@ export default function Preloader({ onReveal }) {
     const onPointerMove = (e) => {
       if (!draggingRef.current) return;
       const delta = startYRef.current - e.clientY;
-      if (delta > 35) {
+      if (delta > 28) {
+        dismiss(true);
+      }
+    };
+
+    const onTouchStart = (e) => {
+      if (dismissedRef.current || e.touches.length === 0) return;
+      draggingRef.current = true;
+      startYRef.current = e.touches[0].clientY;
+    };
+
+    const onTouchMove = (e) => {
+      if (!draggingRef.current || e.touches.length === 0) return;
+      const delta = startYRef.current - e.touches[0].clientY;
+      if (delta > 28) {
         dismiss(true);
       }
     };
@@ -87,6 +101,9 @@ export default function Preloader({ onReveal }) {
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('touchend', onPointerUp, { passive: true });
 
     return () => {
       document.body.style.overflow = prevOverflow;
@@ -94,6 +111,9 @@ export default function Preloader({ onReveal }) {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onPointerUp);
     };
   }, [dismiss, status]);
 

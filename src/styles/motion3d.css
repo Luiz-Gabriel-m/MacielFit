@@ -15,12 +15,16 @@
 #intro-screen {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
   z-index: 99999;
   background-color: #076b77;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
   overflow: hidden;
   transition: transform 0.78s cubic-bezier(0.2, 0.9, 0.3, 1.05), opacity 0.6s ease;
   will-change: transform, opacity;
@@ -35,21 +39,22 @@
 }
 
 #intro-screen.tossed-away {
-  transform: translate3d(0, -108vh, 0);
+  transform: translate3d(0, -108dvh, 0);
   opacity: 0;
   pointer-events: none;
 }
 
 .skip-intro-btn {
   position: absolute;
-  top: 24px;
-  right: 24px;
-  background: rgba(4, 37, 42, 0.55);
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  min-height: 40px;
+  background: rgba(4, 37, 42, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #fff;
-  padding: 8px 18px;
+  padding: 8px 16px;
   border-radius: 30px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   z-index: 1000;
@@ -390,9 +395,9 @@
 
 .exercise3d-canvas {
   width: 100%;
-  height: clamp(390px, 50vh, 470px);
+  height: clamp(330px, 46vh, 470px);
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .exercise3d-canvas:active {
@@ -675,6 +680,179 @@
   .cursor-fx__ring,
   .cursor-fx__dot {
     display: none;
+  }
+}
+
+/* =========================
+   OTIMIZAÇÕES MOBILE (CELULAR 360px–640px)
+   ========================= */
+@media (max-width: 640px) {
+  /* Preloader perfeitamente centralizado e proporcional em telas estreitas */
+  .intro-content-wrapper {
+    padding: 0 8px;
+  }
+
+  .intro-brand-row {
+    gap: clamp(8px, 2.4vw, 14px);
+    max-width: 100%;
+  }
+
+  .intro-word-static {
+    font-size: clamp(1.32rem, 6.2vw, 2.1rem);
+    letter-spacing: 0.07em;
+  }
+
+  .intro-central-symbol-isolated {
+    padding: 4px;
+  }
+
+  .intro-dumbbell-ring {
+    width: clamp(50px, 14vw, 66px);
+    height: clamp(50px, 14vw, 66px);
+  }
+
+  .intro-dumbbell-icon {
+    gap: 3px;
+  }
+
+  .dumbbell-bar.bar-1 {
+    width: 6px;
+    height: 20px;
+  }
+
+  .dumbbell-bar.bar-2 {
+    width: 9px;
+    height: 36px;
+  }
+
+  .dumbbell-bar.bar-center {
+    width: 5px;
+    height: 15px;
+  }
+
+  .intro-location-static {
+    font-size: 0.78rem;
+    letter-spacing: 0.26em;
+    margin-top: 12px;
+  }
+
+  .intro-interaction-box {
+    margin-top: 28px;
+    width: 100%;
+    padding-inline: 12px;
+  }
+
+  .pull-handle-btn {
+    width: min(100%, 280px);
+    min-height: 48px;
+    justify-content: center;
+    padding: 13px 22px;
+    font-size: 0.86rem;
+  }
+
+  .intro-scroll-hint {
+    font-size: 0.76rem;
+    max-width: 260px;
+    line-height: 1.4;
+  }
+
+  /* Hero mobile clean e sem colisão entre botões */
+  .hero--clean {
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding-top: calc(var(--nav-height) + 1.25rem);
+    padding-bottom: 5.5rem;
+    align-items: flex-end;
+  }
+
+  .hero--clean .hero__subtitle {
+    margin-bottom: 1.5rem;
+    font-size: 0.96rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .hero__scroll-cue {
+    display: none;
+  }
+
+  .hero-sound-btn {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.44rem 0.85rem;
+    font-size: 0.72rem;
+  }
+
+  /* Botão flutuante de Som UI compacto no mobile */
+  .fx-sound-toggle {
+    left: 0.85rem;
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+    padding: 0.45rem 0.72rem;
+    font-size: 0.7rem;
+  }
+
+  /* Abas e visualizador 3D otimizados para toque */
+  .exercise3d-tabs,
+  .spaces-tabs--clean {
+    gap: 0.5rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .exercise3d-tab,
+  .spaces-tabs--clean .spaces-tab {
+    padding: 0.58rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .spaces-tabs--clean .spaces-tab__title {
+    font-size: 0.96rem;
+  }
+
+  .exercise3d-shell {
+    padding: 0.9rem;
+    gap: 1.25rem;
+    border-radius: var(--radius-md);
+  }
+
+  .exercise3d-stage {
+    min-height: 330px;
+  }
+
+  .exercise3d-canvas {
+    height: 330px;
+  }
+
+  .exercise3d-hint {
+    top: 0.75rem;
+    left: 0.75rem;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .exercise3d-controls {
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.7rem;
+    gap: 0.4rem;
+  }
+
+  .exercise3d-ctrl {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.74rem;
+  }
+
+  .exercise3d-info {
+    padding: 0.25rem;
+    gap: 1rem;
   }
 }
 

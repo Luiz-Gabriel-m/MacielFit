@@ -4,6 +4,12 @@ Registro do que funcionou bem no desenvolvimento para replicarmos nas próximas 
 
 ---
 
+### [2026-12-02] Otimização completa para celular (Preloader, Hero, Treino 3D e formulários)
+- **Contexto:** Ajuste focado em telas de celular (`360px–640px`, iOS e Android).
+- **Detalhes:** Ajustamos proporções do Preloader (`STUDIO [HALTERE] MACIEL`) com `100dvh`, `viewport-fit=cover` e `safe-area-inset` + suporte nativo a swipe touch; liberamos o scroll vertical sobre o canvas 3D com `touch-action: pan-y` e câmera orbital mais aberta (`orbitRadius 4.45`, DPR <= `1.25`) em telas estreitas; removemos colisão de botões inferiores no Hero, aplicamos `font-size: 16px` nos inputs (sem zoom automático no iOS) e desativamos `Tilt3DCard` em telas touch.
+- **Aprendizado:** Sempre testar a largura real de logos horizontais em `360px` e nunca usar `touch-action: none` em canvas 3D que ocupa grande parte da tela no mobile (use `pan-y` para girar na horizontal sem travar a rolagem da página).
+- **Status:** Validado
+
 ### [2026-12-02] Cursor magnético GPU + efeitos sonoros sutis em Web Audio (zero lag)
 - **Contexto:** Adição de animação que acompanha o mouse e som ao passar por botões, links, abas e cards (`src/utils/uiSounds.js`, `src/components/InteractiveFX.jsx`).
 - **Detalhes:** Implementamos ponto dourado + anel verde-água com inércia suave (`translate3d` puro, interrompendo o `rAF` automaticamente quando o ponteiro para) e sintetizador Web Audio leve (hover em ações, hover em cards e clique tátil com cooldown anti-spam + botão discreto `Som UI / Mudo`).

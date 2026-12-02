@@ -4,6 +4,12 @@ Registro de obstáculos, pendências, bugs encontrados e soluções aplicadas.
 
 ---
 
+### [2026-12-02] Preloader cortando nas laterais e scroll preso no 3D em telas de celular
+- **Contexto:** Revisão mobile (`360px–430px`) do Preloader e das seções do site.
+- **Causa:** `.intro-brand-row` com `flex-wrap: nowrap` e `font-size >= 2.1rem` ultrapassava 360px de largura; `#intro-screen` usava `100vh` (cortando com a barra do navegador mobile); `.exercise3d-canvas` tinha `touch-action: none` (travando o scroll vertical ao deslizar o dedo sobre o 3D) e câmera fixa próxima demais para telas retrato.
+- **Ação / Aprendizado:** Redimensionamos a tipografia e o haltere do preloader abaixo de `640px` com `100dvh` + `safe-area`, mudamos o canvas 3D para `touch-action: pan-y` com câmera adaptativa (`orbitRadius 4.45` e `fov 42` em mobile) e ajustamos espaçamentos, CTAs full-width e inputs `16px`.
+- **Status:** Resolvido
+
 ### [2026-12-02] Lag / travamento na rolagem com vídeo + Three.js + variáveis CSS no `:root`
 - **Contexto:** Teste no preview após adicionar o vídeo no Hero e o visualizador Three.js.
 - **Causa:** 4 gargalos simultâneos na GPU/compositor: (1) atualizar `--scroll-y` no `:root` a cada frame forçava recálculo de estilo no DOM inteiro; (2) aplicar CSS `filter` + `transform` sobre `<video>` tocando forçava recomposição contínua do vídeo; (3) Three.js rodava `requestAnimationFrame` com `shadowMap` 1024x1024 100% do tempo mesmo fora da tela; (4) `backdrop-filter: blur` em vários elementos durante o scroll.
