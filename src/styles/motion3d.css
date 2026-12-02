@@ -567,7 +567,122 @@
   width: 100%;
 }
 
+/* =========================
+   CURSOR MAGNÉTICO GPU + BOTÃO DE SOM UI
+   ========================= */
+.cursor-fx__ring,
+.cursor-fx__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100001;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  will-change: transform;
+}
+
+.cursor-fx__dot::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--gold-300);
+  box-shadow: 0 0 12px rgba(253, 224, 86, 0.85);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.cursor-fx__dot[data-state='action']::before {
+  transform: scale(1.45);
+  background: var(--aqua-300);
+}
+
+.cursor-fx__ring::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(44, 217, 208, 0.72);
+  background: radial-gradient(circle, rgba(44, 217, 208, 0.14) 0%, transparent 70%);
+  box-shadow: 0 0 18px rgba(44, 217, 208, 0.25);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.cursor-fx__ring[data-state='action']::before {
+  transform: scale(1.5);
+  border-color: rgba(253, 224, 86, 0.9);
+  background: radial-gradient(circle, rgba(243, 198, 35, 0.2) 0%, transparent 72%);
+  box-shadow: 0 0 26px rgba(243, 198, 35, 0.38);
+}
+
+.cursor-fx__ring[data-state='card']::before {
+  transform: scale(1.25);
+  border-color: rgba(126, 242, 234, 0.85);
+  background: radial-gradient(circle, rgba(44, 217, 208, 0.18) 0%, transparent 72%);
+}
+
+.cursor-fx__ring[data-pressed='true']::before {
+  transform: scale(0.82);
+  border-color: var(--gold-200);
+}
+
+.fx-sound-toggle {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 13, 15, 0.9);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.fx-sound-toggle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.fx-sound-toggle--on {
+  border-color: var(--border-aqua);
+  color: var(--aqua-300);
+}
+
+.fx-sound-toggle:hover {
+  border-color: var(--gold-400);
+  color: var(--gold-300);
+  transform: translateY(-2px);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-fx__ring,
+  .cursor-fx__dot {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .cursor-fx__ring,
+  .cursor-fx__dot {
+    display: none;
+  }
   .pulsing-dumbbell-neon .intro-dumbbell-icon,
   .hero__scroll-cue span {
     animation: none;

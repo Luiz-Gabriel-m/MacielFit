@@ -4,6 +4,12 @@ Registro do que funcionou bem no desenvolvimento para replicarmos nas próximas 
 
 ---
 
+### [2026-12-02] Cursor magnético GPU + efeitos sonoros sutis em Web Audio (zero lag)
+- **Contexto:** Adição de animação que acompanha o mouse e som ao passar por botões, links, abas e cards (`src/utils/uiSounds.js`, `src/components/InteractiveFX.jsx`).
+- **Detalhes:** Implementamos ponto dourado + anel verde-água com inércia suave (`translate3d` puro, interrompendo o `rAF` automaticamente quando o ponteiro para) e sintetizador Web Audio leve (hover em ações, hover em cards e clique tátil com cooldown anti-spam + botão discreto `Som UI / Mudo`).
+- **Aprendizado:** Parar o loop `requestAnimationFrame` assim que o anel alcança o ponteiro mantém 0% de uso de CPU/GPU em repouso e preserva a fluidez conquistada.
+- **Status:** Validado
+
 ### [2026-12-02] Otimização pesada de performance (fim do lag) + integração oficial do GitHub e Vercel
 - **Contexto:** Usuário reportou travamentos/lag na rolagem e pediu para trazer o vídeo oficial do Hero e o preloader do repositório `Luiz-Gabriel-m/MacielFit`, mantendo todo o nosso projeto compatível com a Vercel (`macielfit-studio-eta.vercel.app`).
 - **Detalhes:**

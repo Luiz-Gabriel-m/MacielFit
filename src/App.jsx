@@ -3,6 +3,7 @@ import gymHero from './assets/gym-hero.jpg';
 import BrandLogo from './components/BrandLogo.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import { ArrowRightIcon, CheckIcon } from './components/Icons.jsx';
+import InteractiveFX from './components/InteractiveFX.jsx';
 import Navbar from './components/Navbar.jsx';
 import Preloader from './components/Preloader.jsx';
 import Reveal3D from './components/Reveal3D.jsx';
@@ -11,6 +12,7 @@ import Scroll3DStage from './components/Scroll3DStage.jsx';
 import SpacesSection from './components/SpacesSection.jsx';
 import Tilt3DCard from './components/Tilt3DCard.jsx';
 import { CONTACT_INFO, NAV_LINKS, PLANS } from './data/gymData.js';
+import { unlockUiAudio } from './utils/uiSounds.js';
 import './App.css';
 
 const Exercise3DSection = lazy(() => import('./components/Exercise3DSection.jsx'));
@@ -45,6 +47,7 @@ export default function App() {
   }, []);
 
   const handleIntroReveal = useCallback(() => {
+    unlockUiAudio();
     const videoEl = videoRef.current;
     if (videoEl && videoEl.paused) {
       videoEl.play().catch(() => {});
@@ -72,6 +75,7 @@ export default function App() {
 
   return (
     <div className="page">
+      <InteractiveFX />
       <Preloader onReveal={handleIntroReveal} />
       <Scroll3DStage />
       <Navbar />
