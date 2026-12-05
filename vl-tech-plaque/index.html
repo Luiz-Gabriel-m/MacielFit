@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VL Tech — Framed Collector's Brand Plaque (3D)</title>
+    <meta
+      name="description"
+      content="Exclusive 3D framed digital agency memorabilia plaque for VL Tech with brushed metal textures, hand-written signature, and physical glass reflections."
+    />
+
+    <!-- Premium Typography: Space Grotesk (tech display) + Inter (clean sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              tech: ['Space Grotesk', 'Inter', 'sans-serif'],
+            },
+            colors: {
+              obsidian: '#06080b',
+              slateMetal: '#11161d',
+              vlCyan: '#38bdf8',
+              vlSilver: '#d8e0ea',
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- ES Module Import Map for Three.js -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+
+  <body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-sky-400/30 selection:text-white overflow-hidden">
+    <!-- Ambient Studio Backdrop -->
+    <div class="studio-backdrop" aria-hidden="true"></div>
+
+    <!-- Top Gallery Header -->
+    <header class="fixed top-0 inset-x-0 z-20 pointer-events-none">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between">
+        <div class="pointer-events-auto flex items-center gap-3">
+          <span class="vl-monogram" aria-hidden="true">VL</span>
+          <div>
+            <p class="font-tech text-sm sm:text-base font-bold tracking-[0.18em] uppercase text-white leading-none">
+              VL Tech
+            </p>
+            <p class="text-[11px] tracking-[0.22em] uppercase text-slate-400 mt-1">
+              Collector&rsquo;s Edition · Authorship Plaque
+            </p>
+          </div>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-slate-400 bg-white/[0.03] border border-white/10 rounded-full px-4 py-2 backdrop-blur-md">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+          Drag to Inspect 3D · Scroll to Zoom
+        </div>
+      </div>
+    </header>
+
+    <!-- Fullscreen Three.js Canvas Mount -->
+    <main class="relative w-screen h-screen">
+      <div
+        id="canvas-stage"
+        class="w-full h-full cursor-grab active:cursor-grabbing"
+        role="img"
+        aria-label="Interactive 3D framed VL Tech brushed metal memorabilia plaque with hand-written signature and schematic display"
+      ></div>
+    </main>
+
+    <!-- Floating Studio Lighting & Inspection Controls -->
+    <footer class="fixed bottom-0 inset-x-0 z-20 pointer-events-none">
+      <div class="max-w-4xl mx-auto px-4 pb-5 sm:pb-7 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Lighting Presets -->
+        <div
+          class="pointer-events-auto flex items-center gap-1.5 p-1.5 rounded-full bg-slateMetal/85 border border-white/10 shadow-2xl backdrop-blur-md"
+          role="group"
+          aria-label="Studio lighting presets"
+        >
+          <button type="button" data-light="gallery" class="ctrl-pill ctrl-pill--active">
+            Gallery Spot
+          </button>
+          <button type="button" data-light="studio" class="ctrl-pill">
+            Studio Cool
+          </button>
+          <button type="button" data-light="warm" class="ctrl-pill">
+            Warm Metal
+          </button>
+        </div>
+
+        <!-- View & Material Toggles -->
+        <div class="pointer-events-auto flex items-center gap-2">
+          <button type="button" id="toggle-glass" class="ctrl-btn ctrl-btn--on" aria-pressed="true">
+            Glass: On
+          </button>
+          <button type="button" id="toggle-pulse" class="ctrl-btn ctrl-btn--on" aria-pressed="true">
+            Live Schematic
+          </button>
+          <button type="button" id="reset-camera" class="ctrl-btn">
+            Reset View
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Main 3D Application -->
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

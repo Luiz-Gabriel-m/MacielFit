@@ -1,0 +1,110 @@
+/* ==========================================================================
+   VL TECH — 3D FRAMED BRAND PLAQUE STYLES
+   Complements Tailwind CSS with studio lighting backdrops and tactile controls
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #06080b;
+  overflow: hidden;
+}
+
+.studio-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 44%, rgba(30, 41, 59, 0.52) 0%, rgba(10, 14, 20, 0.85) 56%, #05070a 100%),
+    radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 78% 76%, rgba(148, 163, 184, 0.08) 0%, transparent 42%);
+}
+
+#canvas-stage {
+  position: relative;
+  z-index: 1;
+  touch-action: none;
+}
+
+#canvas-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.vl-monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: #f8fafc;
+  background: linear-gradient(145deg, #1e293b 0%, #0b0f16 100%);
+  border: 1px solid rgba(216, 224, 234, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.ctrl-pill {
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.ctrl-pill:hover {
+  color: #f8fafc;
+}
+
+.ctrl-pill--active {
+  color: #06080b;
+  background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+  box-shadow: 0 4px 16px rgba(226, 232, 240, 0.22);
+}
+
+.ctrl-btn {
+  padding: 0.48rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #cbd5e1;
+  background: rgba(17, 22, 29, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease,
+    transform 150ms ease;
+}
+
+.ctrl-btn:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ctrl-btn--on {
+  border-color: rgba(56, 189, 248, 0.42);
+  color: #e0f2fe;
+}
