@@ -162,8 +162,9 @@ export default function ContactSection({ selectedPlan, onClearPlan }) {
                   <input
                     type="text"
                     name="name"
+                    autoComplete="name"
                     required
-                    placeholder="Ex.: João Silva"
+                    placeholder="Digite seu nome"
                     value={formState.name}
                     onChange={handleChange}
                   />
@@ -174,8 +175,9 @@ export default function ContactSection({ selectedPlan, onClearPlan }) {
                   <input
                     type="tel"
                     name="whatsapp"
+                    autoComplete="tel"
                     required
-                    placeholder="(35) 99999-9999"
+                    placeholder="(35) 90000-0000"
                     value={formState.whatsapp}
                     onChange={handleChange}
                   />

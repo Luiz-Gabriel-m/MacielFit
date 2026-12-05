@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "audit:delivery": "node scripts/pre-delivery-audit.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -19,6 +21,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
+    "sharp": "^0.35.6",
     "vite": "^8.4.0"
   }
 }

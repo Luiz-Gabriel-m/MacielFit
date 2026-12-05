@@ -329,7 +329,7 @@
    ABA INTERATIVA DE EXERCÍCIO 3D
    ========================= */
 .exercise3d-fallback {
-  min-height: 420px;
+  min-height: 540px;
   display: grid;
   place-items: center;
   border-radius: var(--radius-lg);

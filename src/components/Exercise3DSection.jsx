@@ -638,9 +638,11 @@ export default function Exercise3DSection() {
           {EXERCISES.map((ex) => (
             <button
               key={ex.id}
+              id={`exercise-tab-${ex.id}`}
               type="button"
               role="tab"
               aria-selected={ex.id === activeId}
+              aria-controls="exercise3d-tabpanel"
               className={`exercise3d-tab ${ex.id === activeId ? 'exercise3d-tab--active' : ''}`}
               onClick={() => setActiveId(ex.id)}
             >
@@ -649,7 +651,12 @@ export default function Exercise3DSection() {
           ))}
         </div>
 
-        <div className="exercise3d-shell">
+        <div
+          id="exercise3d-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`exercise-tab-${currentExercise.id}`}
+          className="exercise3d-shell"
+        >
           <div className="exercise3d-stage">
             <div
               ref={mountRef}

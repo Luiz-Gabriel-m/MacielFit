@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import gymCardio from '../assets/gym-cardio.jpg';
-import gymMusculacao from '../assets/gym-musculacao.jpg';
-import gymStudio from '../assets/gym-studio.jpg';
+import gymCardio from '../assets/gym-cardio.webp';
+import gymMusculacao from '../assets/gym-musculacao.webp';
+import gymStudio from '../assets/gym-studio.webp';
 import { GYM_SPACES } from '../data/gymData.js';
 import { ArrowRightIcon, CheckIcon } from './Icons.jsx';
 import Reveal3D from './Reveal3D.jsx';
@@ -34,9 +34,11 @@ export default function SpacesSection() {
             return (
               <button
                 key={space.id}
+                id={`space-tab-${space.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls="space-tabpanel"
                 className={`spaces-tab ${isActive ? 'spaces-tab--active' : ''}`}
                 onClick={() => setActiveId(space.id)}
               >
@@ -47,11 +49,21 @@ export default function SpacesSection() {
         </div>
 
         <Reveal3D variant="up">
-          <article className="space-showcase" aria-live="polite">
+          <article
+            id="space-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`space-tab-${activeSpace.id}`}
+            className="space-showcase"
+            aria-live="polite"
+          >
             <div className="space-showcase__media">
               <img
                 src={SPACE_IMAGES[activeSpace.imageKey]}
                 alt={activeSpace.title}
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
                 className="space-showcase__img"
               />
               <span className="space-showcase__badge">{activeSpace.tag}</span>

@@ -1,4 +1,4 @@
-import gymRunners from '../assets/gym-runners.jpg';
+import gymRunners from '../assets/gym-runners.webp';
 import { CONTACT_INFO } from '../data/gymData.js';
 import { ArrowRightIcon, StarIcon } from './Icons.jsx';
 import Reveal3D from './Reveal3D.jsx';
@@ -50,7 +50,10 @@ export default function RunnersSection() {
               <img
                 src={gymRunners}
                 alt="Equipe MacielFit Runners celebrando em corrida de rua"
+                width="960"
+                height="720"
                 loading="lazy"
+                decoding="async"
               />
               <div className="runners-award-chip">
                 <span className="runners-award-chip__icon">

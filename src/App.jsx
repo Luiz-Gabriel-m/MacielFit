@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import gymHero from './assets/gym-hero.jpg';
+import gymHero from './assets/gym-hero.webp';
 import BrandLogo from './components/BrandLogo.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import { ArrowRightIcon, CheckIcon } from './components/Icons.jsx';
@@ -24,7 +24,6 @@ export default function App() {
   const heroRef = useRef(null);
   const videoRef = useRef(null);
 
-  // Pausa o vídeo automaticamente quando o Hero sai da tela para economizar GPU/CPU
   useEffect(() => {
     const heroEl = heroRef.current;
     const videoEl = videoRef.current;
@@ -75,18 +74,22 @@ export default function App() {
 
   return (
     <div className="page">
+      <a href="#conteudo-principal" className="skip-link">
+        Pular para o conteúdo principal
+      </a>
       <InteractiveFX />
       <Preloader onReveal={handleIntroReveal} />
       <Scroll3DStage />
       <Navbar />
 
-      <main className="main-layer">
-        {/* HERO CLEAN COM VÍDEO OFICIAL DA ACADEMIA NO FUNDO */}
+      <main id="conteudo-principal" className="main-layer">
         <section id="inicio" ref={heroRef} className="hero hero--clean">
           <div className="hero__media" aria-hidden="true">
             <video
               ref={videoRef}
               className="hero__video"
+              width="1280"
+              height="720"
               autoPlay
               muted
               loop
@@ -126,6 +129,7 @@ export default function App() {
             className="hero-sound-btn"
             onClick={toggleSound}
             aria-label={videoMuted ? 'Ativar som do vídeo' : 'Silenciar vídeo'}
+            aria-pressed={!videoMuted}
           >
             {videoMuted ? 'Som: Off' : 'Som: On'}
           </button>
@@ -135,15 +139,15 @@ export default function App() {
           </a>
         </section>
 
-        {/* NOSSO ESPAÇO */}
         <SpacesSection />
 
-        {/* ABA INTERATIVA DE EXERCÍCIO EM 3D (LAZY LOADED) */}
         <Suspense
           fallback={
             <section id="treino-3d" className="section section--alt">
               <div className="container">
-                <div className="exercise3d-fallback">Carregando simulação 3D...</div>
+                <div className="exercise3d-fallback" role="status">
+                  Carregando simulação 3D...
+                </div>
               </div>
             </section>
           }
@@ -151,10 +155,8 @@ export default function App() {
           <Exercise3DSection />
         </Suspense>
 
-        {/* COMUNIDADE RUNNERS */}
         <RunnersSection />
 
-        {/* PLANOS & WELLHUB */}
         <section id="planos" className="section section--alt">
           <div className="container">
             <Reveal3D>
@@ -216,11 +218,9 @@ export default function App() {
           </div>
         </section>
 
-        {/* CONTATO & AULA EXPERIMENTAL */}
         <ContactSection selectedPlan={selectedPlan} onClearPlan={() => setSelectedPlan('')} />
       </main>
 
-      {/* FOOTER MINIMALISTA */}
       <footer className="footer">
         <div className="container footer__inner">
           <div className="footer__brand">
@@ -229,7 +229,7 @@ export default function App() {
           </div>
 
           <div className="footer__links">
-            <h4>Navegação</h4>
+            <h3>Navegação</h3>
             <ul>
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
@@ -240,7 +240,7 @@ export default function App() {
           </div>
 
           <div className="footer__cta">
-            <h4>Contato Direto</h4>
+            <h3>Contato Direto</h3>
             <p>
               <a href={CONTACT_INFO.instagramUrl} target="_blank" rel="noreferrer">
                 <strong>{CONTACT_INFO.instagramHandle}</strong>

@@ -1,16 +1,28 @@
-# React + Vite
+# Studio Maciel | Maciel Fit Academia
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Landing page institucional da **Maciel Fit Academia** (Toledo - MG) construída em **React 19 + Vite 8 + Three.js**, com foco em performance, SEO técnico, acessibilidade e responsividade.
 
-Currently, two official plugins are available:
+- **Produção:** https://macielfit-studio-eta.vercel.app
+- **Endereço:** Rua São Francisco de Assis, 585 — Toledo, MG · CEP 37630-000
+- **Instagram:** [@macielfitacademia](https://www.instagram.com/macielfitacademia/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Scripts
 
-## React Compiler
+```bash
+npm run dev             # Servidor de desenvolvimento Vite
+npm run lint            # Verificação estática Oxlint
+npm run build           # Build de produção em dist/
+npm run preview         # Preview local do build de produção
+npm run audit:delivery  # Auditoria automatizada do checklist de 10 pontos
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Pixels de Rastreamento (Pós-Interação)
 
-## Expanding the Oxlint configuration
+Os scripts de terceiros (GA4, Google Ads, Meta Pixel e Microsoft Clarity) são carregados exclusivamente após a primeira interação real do usuário (`pointerdown`, `keydown`, `scroll` ou `touchstart`) em `src/utils/deferredPixels.js`. Configure os IDs via variáveis de ambiente na Vercel:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```env
+VITE_GA4_ID=G-XXXXXXXXXX
+VITE_GOOGLE_ADS_ID=AW-XXXXXXXXXX
+VITE_META_PIXEL_ID=000000000000000
+VITE_CLARITY_ID=xxxxxxxxxx
+```

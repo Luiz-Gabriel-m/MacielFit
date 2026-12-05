@@ -4,6 +4,12 @@ Registro do que funcionou bem no desenvolvimento para replicarmos nas próximas 
 
 ---
 
+### [2026-12-05] Auditoria 10/10 de pré-entrega (WebP -89,8%, SEO/OG/JSON-LD, pixels pós-interação e CSS enxuto)
+- **Contexto:** Auditoria completa de performance, SEO técnico, acessibilidade e limpeza de produção antes do go-live final.
+- **Detalhes:** Convertemos todas as 5 imagens para WebP (4,23 MB -> 431 KB, -89,8%) + `og-macielfit.jpg` (1200x630), criamos `src/utils/deferredPixels.js` (disparo apenas após primeira interação real), adicionamos `canonical`, Open Graph, Twitter Card, Schema JSON-LD (`ExerciseGym`), `robots.txt`, `sitemap.xml`, `Cache-Control` na Vercel, `skip-link`, ARIA `tabpanel`, dimensões explícitas contra CLS, removemos ~45% de CSS morto + assets do template Vite e criamos o auditor automatizado `npm run audit:delivery`.
+- **Aprendizado:** Manter `scripts/pre-delivery-audit.mjs` e `scripts/optimize-images.mjs` no projeto transforma boas práticas de produção em checagem automática repetível em segundos.
+- **Status:** Validado
+
 ### [2026-12-02] Otimização completa para celular (Preloader, Hero, Treino 3D e formulários)
 - **Contexto:** Ajuste focado em telas de celular (`360px–640px`, iOS e Android).
 - **Detalhes:** Ajustamos proporções do Preloader (`STUDIO [HALTERE] MACIEL`) com `100dvh`, `viewport-fit=cover` e `safe-area-inset` + suporte nativo a swipe touch; liberamos o scroll vertical sobre o canvas 3D com `touch-action: pan-y` e câmera orbital mais aberta (`orbitRadius 4.45`, DPR <= `1.25`) em telas estreitas; removemos colisão de botões inferiores no Hero, aplicamos `font-size: 16px` nos inputs (sem zoom automático no iOS) e desativamos `Tilt3DCard` em telas touch.

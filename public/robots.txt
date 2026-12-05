@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://macielfit-studio-eta.vercel.app/sitemap.xml

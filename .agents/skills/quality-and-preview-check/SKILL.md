@@ -23,7 +23,13 @@ Run this checklist before delivering changes to the user.
    ```
    Confirm Vite bundles cleanly with zero unresolved imports or syntax errors.
 
-3. **Dev Preview Check:**
+3. **10-Point Pre-Delivery Audit:**
+   ```bash
+   npm.cmd run audit:delivery
+   ```
+   Verify a `10/10` score (deferred pixels, WebP + lazy loading, CLS dimensions, canonical/OG/Twitter/JSON-LD, responsiveness, zero leftovers, accessibility & cache headers).
+
+4. **Dev Preview Check:**
    - Check if a Vite dev server is already running for the project (Vite 8 uses `vite:command-lock`; the active instance may already be serving on `http://localhost:8080/` or `http://localhost:5173/`).
    - Start with `npm.cmd run dev` only if no instance is active, verify HTTP 200, and share the active URL clearly.
 

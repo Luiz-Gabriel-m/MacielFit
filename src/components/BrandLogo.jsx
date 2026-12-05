@@ -9,6 +9,8 @@ export default function BrandLogo({ size = 'md', showTagline = false }) {
     <span className={`brand-logo brand-logo--${size}`}>
       <svg
         className="brand-logo__svg"
+        width="278"
+        height="86"
         viewBox="0 0 278 86"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
