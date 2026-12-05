@@ -11,6 +11,7 @@ import RunnersSection from './components/RunnersSection.jsx';
 import Scroll3DStage from './components/Scroll3DStage.jsx';
 import SpacesSection from './components/SpacesSection.jsx';
 import Tilt3DCard from './components/Tilt3DCard.jsx';
+import VlTechCreditBar from './components/VlTechCreditBar.jsx';
 import { CONTACT_INFO, NAV_LINKS, PLANS } from './data/gymData.js';
 import { unlockUiAudio } from './utils/uiSounds.js';
 import './App.css';
@@ -266,6 +267,8 @@ export default function App() {
           <span>Seu treino é aqui</span>
         </div>
       </footer>
+
+      <VlTechCreditBar />
     </div>
   );
 }
