@@ -112,16 +112,6 @@ export default function App() {
               <p className="hero__subtitle">
                 Equipamentos modernos, acompanhamento de perto e uma comunidade que treina junto.
               </p>
-
-              <div className="hero__actions">
-                <a href="#contato" className="btn btn--gold">
-                  Aula Experimental Grátis
-                  <ArrowRightIcon />
-                </a>
-                <a href="#treino-3d" className="btn btn--outline">
-                  Ver Treino em 3D
-                </a>
-              </div>
             </div>
           </div>
 
