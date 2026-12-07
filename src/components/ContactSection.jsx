@@ -7,7 +7,14 @@ const MAX_ATTEMPTS_PER_WINDOW = 3;
 const RATE_WINDOW_MS = 60_000;
 
 function sanitizeText(value, maxLen) {
-  return value.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, maxLen);
+  return Array.from(value)
+    .filter((ch) => {
+      const code = ch.charCodeAt(0);
+      return code >= 32 && code !== 127 && ch !== '<' && ch !== '>';
+    })
+    .join('')
+    .trim()
+    .slice(0, maxLen);
 }
 
 export default function ContactSection({ selectedPlan, onClearPlan }) {
