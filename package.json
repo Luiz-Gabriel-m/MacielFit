@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "optimize:images": "node scripts/optimize-images.mjs",
-    "audit:delivery": "node scripts/pre-delivery-audit.mjs"
+    "audit:delivery": "node scripts/pre-delivery-audit.mjs",
+    "audit:security": "node scripts/security-audit.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

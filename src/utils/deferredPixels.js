@@ -1,13 +1,24 @@
 const INTERACTION_EVENTS = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
 
-function injectScript(src, attrs = {}) {
+const ID_PATTERNS = {
+  ga4: /^G-[A-Z0-9]{6,16}$/i,
+  gads: /^AW-[0-9]{6,14}$/i,
+  meta: /^[0-9]{8,20}$/,
+  clarity: /^[a-z0-9]{6,20}$/i,
+};
+
+function sanitizeId(value, pattern) {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  return pattern.test(trimmed) ? trimmed : '';
+}
+
+function injectScript(src) {
   if (document.querySelector(`script[src="${src}"]`)) return;
   const script = document.createElement('script');
   script.src = src;
   script.async = true;
-  Object.entries(attrs).forEach(([key, value]) => {
-    script.setAttribute(key, value);
-  });
+  script.referrerPolicy = 'strict-origin-when-cross-origin';
   document.head.appendChild(script);
 }
 
@@ -62,10 +73,10 @@ export function scheduleDeferredPixels() {
   if (typeof window === 'undefined') return;
 
   const config = {
-    ga4Id: import.meta.env.VITE_GA4_ID || '',
-    gadsId: import.meta.env.VITE_GOOGLE_ADS_ID || '',
-    metaPixelId: import.meta.env.VITE_META_PIXEL_ID || '',
-    clarityId: import.meta.env.VITE_CLARITY_ID || '',
+    ga4Id: sanitizeId(import.meta.env.VITE_GA4_ID, ID_PATTERNS.ga4),
+    gadsId: sanitizeId(import.meta.env.VITE_GOOGLE_ADS_ID, ID_PATTERNS.gads),
+    metaPixelId: sanitizeId(import.meta.env.VITE_META_PIXEL_ID, ID_PATTERNS.meta),
+    clarityId: sanitizeId(import.meta.env.VITE_CLARITY_ID, ID_PATTERNS.clarity),
   };
 
   let initialized = false;

@@ -233,7 +233,7 @@ export default function App() {
           <div className="footer__cta">
             <h3>Contato Direto</h3>
             <p>
-              <a href={CONTACT_INFO.instagramUrl} target="_blank" rel="noreferrer">
+              <a href={CONTACT_INFO.instagramUrl} target="_blank" rel="noopener noreferrer">
                 <strong>{CONTACT_INFO.instagramHandle}</strong>
               </a>{' '}
               · {CONTACT_INFO.phoneDisplay}
@@ -241,7 +241,7 @@ export default function App() {
             <a
               href={`https://wa.me/${CONTACT_INFO.whatsappDigits}`}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="btn btn--gold"
             >
               Chamar no WhatsApp

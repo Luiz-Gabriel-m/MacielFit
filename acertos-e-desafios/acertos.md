@@ -4,6 +4,12 @@ Registro do que funcionou bem no desenvolvimento para replicarmos nas próximas 
 
 ---
 
+### [2026-12-07] Auditoria AppSec e hardening completo (HSTS, CSP, .gitignore, anti-spam e auditor automatizado)
+- **Contexto:** Auditoria de segurança nos 5 pilares (AppSec).
+- **Detalhes:** Confirmamos 0 vulnerabilidades em `npm audit --omit=dev` e arquitetura SPA pura sem rotas privadas/banco expostos. Blindamos `.gitignore` contra vazamento de `.env*` e chaves, criamos `.env.example`, adicionamos HSTS preload + CSP + `X-Frame-Options: DENY` + `Permissions-Policy` em `vercel.json`, validamos IDs de pixels por regex estrito, adicionamos sanitização + honeypot + throttle no formulário (`ContactSection.jsx`), padronizamos `rel="noopener noreferrer"` e criamos `npm run audit:security` + `seguranca-baseline.md`.
+- **Aprendizado:** Mesmo projetos estáticos precisam de HSTS, CSP, proteção contra vazamento de `.env` no Git e sanitização/anti-spam nos formulários desde o início.
+- **Status:** Validado
+
 ### [2026-12-05] Auditoria 10/10 de pré-entrega (WebP -89,8%, SEO/OG/JSON-LD, pixels pós-interação e CSS enxuto)
 - **Contexto:** Auditoria completa de performance, SEO técnico, acessibilidade e limpeza de produção antes do go-live final.
 - **Detalhes:** Convertemos todas as 5 imagens para WebP (4,23 MB -> 431 KB, -89,8%) + `og-macielfit.jpg` (1200x630), criamos `src/utils/deferredPixels.js` (disparo apenas após primeira interação real), adicionamos `canonical`, Open Graph, Twitter Card, Schema JSON-LD (`ExerciseGym`), `robots.txt`, `sitemap.xml`, `Cache-Control` na Vercel, `skip-link`, ARIA `tabpanel`, dimensões explícitas contra CLS, removemos ~45% de CSS morto + assets do template Vite e criamos o auditor automatizado `npm run audit:delivery`.

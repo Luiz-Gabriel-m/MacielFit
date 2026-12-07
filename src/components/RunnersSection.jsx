@@ -36,7 +36,7 @@ export default function RunnersSection() {
                 <a
                   href={CONTACT_INFO.instagramUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn btn--outline"
                 >
                   {CONTACT_INFO.instagramHandle}
