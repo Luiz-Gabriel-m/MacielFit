@@ -30,40 +30,14 @@
   will-change: transform, opacity;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
   user-select: none;
-  cursor: grab;
+  cursor: pointer;
   touch-action: none;
-}
-
-#intro-screen.grabbing {
-  cursor: grabbing;
 }
 
 #intro-screen.tossed-away {
   transform: translate3d(0, -108dvh, 0);
   opacity: 0;
   pointer-events: none;
-}
-
-.skip-intro-btn {
-  position: absolute;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
-  min-height: 40px;
-  background: rgba(4, 37, 42, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 30px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  z-index: 1000;
-  transition: background var(--transition-fast), border-color var(--transition-fast);
-}
-
-.skip-intro-btn:hover {
-  background: rgba(212, 175, 55, 0.35);
-  border-color: #e5c158;
 }
 
 .intro-content-wrapper {
@@ -166,43 +140,6 @@
   font-weight: 700;
   margin: 14px 0 0;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-
-.intro-interaction-box {
-  margin-top: 36px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.pull-handle-btn {
-  background: linear-gradient(135deg, #fff3c4 0%, #d4af37 50%, #946f1c 100%);
-  color: #04252a;
-  font-weight: 900;
-  font-size: 0.95rem;
-  padding: 14px 36px;
-  border-radius: 50px;
-  border: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  letter-spacing: 0.08em;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 24px rgba(212, 175, 55, 0.5);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.pull-handle-btn:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), 0 0 32px rgba(212, 175, 55, 0.78);
-}
-
-.intro-scroll-hint {
-  color: #faecc0;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
-  opacity: 0.88;
 }
 
 /* =========================
@@ -734,26 +671,6 @@
     font-size: 0.78rem;
     letter-spacing: 0.26em;
     margin-top: 12px;
-  }
-
-  .intro-interaction-box {
-    margin-top: 28px;
-    width: 100%;
-    padding-inline: 12px;
-  }
-
-  .pull-handle-btn {
-    width: min(100%, 280px);
-    min-height: 48px;
-    justify-content: center;
-    padding: 13px 22px;
-    font-size: 0.86rem;
-  }
-
-  .intro-scroll-hint {
-    font-size: 0.76rem;
-    max-width: 260px;
-    line-height: 1.4;
   }
 
   /* Hero mobile clean e sem colisão entre botões */
